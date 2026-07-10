@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DRISHTI · Physical AI Site Ledger — Live Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- cinematic subtitle bar (video showcase) -->
+    <div class="cinema-caption" id="cinemaCaption" hidden></div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">◉</div>
+          <div>
+            <h1>DRISHTI</h1>
+            <p>Physical AI Site Ledger</p>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Demo sections">
+          <button class="nav-item active" data-view="demo">
+            <span class="nav-icon">◎</span>
+            <span>Live Smart GRN</span>
+            <span class="nav-tag">demo</span>
+          </button>
+          <button class="nav-item" data-view="ops">
+            <span class="nav-icon">▦</span>
+            <span>Operations Center</span>
+          </button>
+          <button class="nav-item" data-view="wireframes">
+            <span class="nav-icon">▤</span>
+            <span>Product Wireframes</span>
+          </button>
+          <button class="nav-item" data-view="architecture">
+            <span class="nav-icon">⌬</span>
+            <span>System Architecture</span>
+          </button>
+        </nav>
+
+        <div class="side-metrics">
+          <div class="side-metric">
+            <span>Protected today</span>
+            <strong id="sideProtected">₹0</strong>
+          </div>
+          <div class="side-metric">
+            <span>Events signed</span>
+            <strong id="sideEvents">0</strong>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <span class="eyebrow">Hackathon wedge</span>
+          <strong>Verified material receiving</strong>
+          <p>Meta smart glasses read the challan, count and inspect the load, match Kaya context, and write a signed exception — hands-free.</p>
+        </div>
+
+        <div class="side-foot">
+          <span>Team Vedant · Anant · Kartikya · Harshit</span>
+          <span>IIT Bombay · Kaya AI Hackathon 2026</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-title">
+            <p class="eyebrow">Track 1 · Physical AI</p>
+            <h2 id="viewTitle">Smart GRN — live receiving console</h2>
+          </div>
+          <div class="top-actions">
+            <button class="ghost-btn" id="themeToggle" title="Toggle theme">☾</button>
+            <button class="ghost-btn" id="muteToggle" title="Toggle DRISHTI voice">🔊</button>
+            <button class="secondary-btn" id="resetDemo">Reset</button>
+            <button class="secondary-btn" id="runDemo">Run steps</button>
+            <button class="primary-btn" id="showpieceDemo"><span class="dot"></span>Start 2-min show</button>
+          </div>
+        </header>
+
+        <!-- ============ LIVE SMART GRN ============ -->
+        <section class="view active" id="demoView">
+          <!-- progress rail -->
+          <div class="rail" id="rail"></div>
+
+          <div class="demo-grid">
+            <!-- POV DETECTION CONSOLE -->
+            <section class="panel pov-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Ray-Ban Meta · POV feed</p>
+                  <h3>Gate-1 receiving scan</h3>
+                </div>
+                <span class="live-pill" id="livePill"><span class="pulse"></span>Idle</span>
+              </div>
+
+              <div class="pov-frame" id="povFrame">
+                <div class="pov-scanline" id="scanline"></div>
+                <div class="pov-grain"></div>
+
+                <!-- top HUD -->
+                <div class="hud-top">
+                  <span class="hud-chip"><span class="rec"></span>REC</span>
+                  <span class="hud-chip">RBMeta-GEN2-7731</span>
+                  <span class="hud-chip" id="hudImu">IMU: stable</span>
+                  <span class="hud-chip">27 fps</span>
+                  <span class="hud-chip battery">86%</span>
+                </div>
+
+                <!-- challan document with OCR field taps -->
+                <div class="challan-doc scan-target" id="challanDoc">
+                  <div class="doc-title">DELIVERY CHALLAN</div>
+                  <div class="doc-row"><span>PO</span><b data-ocr>PO-1042</b></div>
+                  <div class="doc-row"><span>Item</span><b data-ocr>OPC-43 cement</b></div>
+                  <div class="doc-row"><span>Qty</span><b data-ocr>500 bags</b></div>
+                  <div class="doc-row"><span>Batch</span><b data-ocr>B23-114</b></div>
+                  <div class="doc-barcode"></div>
+                </div>
+
+                <!-- detection stage: bags + bounding boxes injected by JS -->
+                <div class="detect-stage" id="detectStage"></div>
+
+                <!-- live detection readout -->
+                <div class="detect-readout" id="detectReadout" hidden>
+                  <div class="readout-row">
+                    <span>Detected</span>
+                    <b><span id="countNum">0</span> bags</b>
+                  </div>
+                  <div class="readout-row danger">
+                    <span>Damaged</span>
+                    <b id="dmgNum">0</b>
+                  </div>
+                  <div class="readout-row warn">
+                    <span>Wrong SKU</span>
+                    <b id="wrongNum">0</b>
+                  </div>
+                  <div class="readout-batch">batch B23-114 · via QR anchor</div>
+                </div>
+
+                <div class="voice-bubble" id="voiceBubble">
+                  <span class="voice-ico">🎙</span>
+                  <span id="voiceText">Say: “Start GRN for Tower A cement delivery”</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- RIGHT COLUMN: perception + match -->
+            <div class="right-col">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Edge perception</p>
+                    <h3>Challan parser</h3>
+                  </div>
+                  <span class="confidence" id="confidenceScore">0%</span>
+                </div>
+                <div class="workbench">
+                  <div class="workbench-actions">
+                    <button class="mini-btn" id="loadSample">Load sample</button>
+                    <label class="mini-btn file-btn">
+                      Upload challan
+                      <input id="challanUpload" type="file" accept="image/*,.txt" />
+                    </label>
+                  </div>
+                  <canvas id="challanCanvas" width="480" height="300" aria-label="Challan preview"></canvas>
+                  <textarea id="ocrText" rows="5" spellcheck="false" placeholder="OCR output / pasted challan text appears here."></textarea>
+                  <button class="secondary-btn full-btn" id="parseChallan">Parse & extract fields</button>
+                </div>
+                <div class="field-list" id="fieldList"></div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Kaya + contractor context</p>
+                    <h3>Deterministic PO match</h3>
+                  </div>
+                  <span class="decision-pill" id="decisionPill">Pending</span>
+                </div>
+                <div class="match-card">
+                  <div class="match-row"><span>Expected</span><strong>500 · OPC-43</strong></div>
+                  <div class="match-row"><span>Observed</span><strong id="observedValue">—</strong></div>
+                  <div class="match-row"><span>Damage</span><strong id="damageValue">—</strong></div>
+                  <div class="match-row"><span>Location</span><strong>Tower A civil store</strong></div>
+                </div>
+                <details class="tweak">
+                  <summary>Live VLM inputs (editable)</summary>
+                  <div class="scan-controls">
+                    <label>EAN / label<input id="labelInput" value="8901234500437" /></label>
+                    <label>Count range<input id="countInput" value="486-492" /></label>
+                    <label>Damaged units<input id="damageInput" type="number" min="0" value="3" /></label>
+                  </div>
+                </details>
+                <button class="secondary-btn full-btn" id="runMatch">Run match</button>
+                <div class="alert-box" id="alertBox">No exception yet.</div>
+                <button class="confirm-btn" id="confirmBtn" disabled>
+                  🎙 Voice-confirm: create GRN exception
+                </button>
+              </section>
+            </div>
+          </div>
+
+          <!-- IMPACT + KPIs -->
+          <div class="kpi-grid">
+            <div class="kpi-card accent-teal">
+              <span>Material at risk</span>
+              <strong>₹2.0 Cr<i>/mo</i></strong>
+              <p>Demo site throughput</p>
+            </div>
+            <div class="kpi-card accent-orange highlight">
+              <span>Loss protected</span>
+              <strong id="kpiProtected">₹0</strong>
+              <p>This receiving event</p>
+            </div>
+            <div class="kpi-card accent-blue">
+              <span>Workflow time</span>
+              <strong id="kpiTime">00:00</strong>
+              <p>Gate event → action</p>
+            </div>
+            <div class="kpi-card accent-green">
+              <span>Ledger status</span>
+              <strong id="kpiLedger">Not written</strong>
+              <p>Human-confirmed proof</p>
+            </div>
+          </div>
+
+          <!-- LOWER: ledger + jarvis -->
+          <div class="lower-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">Signed event ledger</p><h3>Append-only site events</h3></div>
+              </div>
+              <div class="ledger" id="ledger"><div class="empty-hint">No events yet — run the demo.</div></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">Agentic layer</p><h3>Jarvis · supplier action</h3></div>
+                <span class="jarvis-pill" id="jarvisPill">Idle</span>
+              </div>
+              <div class="email-card" id="emailCard">
+                <div class="email-meta">
+                  <span>To: supplier@bharatbuildmat.example</span>
+                  <span>Status: waiting for confirmed event</span>
+                </div>
+                <p>Jarvis attaches timestamped POV evidence and drafts the supplier reconciliation after the storekeeper confirms.</p>
+              </div>
+            </section>
+
+          </div>
+        </section>
+
+        <!-- ============ OPERATIONS CENTER ============ -->
+        <section class="view" id="opsView">
+          <div class="kpi-grid ops-kpis">
+            <div class="kpi-card accent-orange"><span>Open exceptions</span><strong>7</strong><p>Across 4 active sites</p></div>
+            <div class="kpi-card accent-teal"><span>Protected this month</span><strong>₹41.6 L</strong><p>Blocked short / damaged / wrong</p></div>
+            <div class="kpi-card accent-blue"><span>Avg GRN time</span><strong>2m 41s</strong><p>↓ 58% vs manual</p></div>
+            <div class="kpi-card accent-green"><span>Evidence complete</span><strong>97%</strong><p>Dispute-ready events</p></div>
+          </div>
+
+          <div class="ops-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">Leakage prevented</p><h3>By supplier (₹ lakh, 30 days)</h3></div>
+              </div>
+              <div class="barchart" id="barChart"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">Exception mix</p><h3>Reason breakdown</h3></div>
+              </div>
+              <div class="donut-wrap">
+                <div class="donut" id="donut"></div>
+                <ul class="donut-legend" id="donutLegend"></ul>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">Live queue</p><h3>Open exceptions</h3></div>
+              <div class="filter-chips">
+                <button class="chip active" data-filter="all">All</button>
+                <button class="chip" data-filter="short">Short</button>
+                <button class="chip" data-filter="damage">Damage</button>
+                <button class="chip" data-filter="wrong">Wrong SKU</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="ops-table" id="opsTable">
+                <thead>
+                  <tr><th>Event</th><th>Site</th><th>Supplier</th><th>PO</th><th>Issue</th><th>₹ impact</th><th>Status</th></tr>
+                </thead>
+                <tbody id="opsTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ============ WIREFRAMES ============ -->
+        <section class="view" id="wireframesView">
+          <p class="view-lede">Low-fidelity product surfaces the MVP ships behind the glasses — deliberately audio-first, phone-for-review, dashboard-for-oversight.</p>
+          <div class="wireframe-grid">
+            <article class="wire-card">
+              <div class="phone-frame">
+                <div class="phone-top"></div>
+                <div class="phone-content">
+                  <div class="mini-title"></div>
+                  <div class="mini-video"><div class="mini-reticle"></div></div>
+                  <div class="mini-row"></div>
+                  <div class="mini-row short"></div>
+                  <button>Confirm exception</button>
+                </div>
+              </div>
+              <h3>Phone review</h3>
+              <p>Fallback for low-confidence OCR, evidence review, and final approval.</p>
+            </article>
+
+            <article class="wire-card">
+              <div class="glasses-overlay">
+                <div class="overlay-line top"></div>
+                <div class="overlay-target"></div>
+                <div class="overlay-caption">“PO expects 500. I count 486–492. 3 damaged.”</div>
+              </div>
+              <h3>Glasses audio-first UX</h3>
+              <p>No heavy AR. The worker hears concise prompts and confirms by voice.</p>
+            </article>
+
+            <article class="wire-card dashboard-wire">
+              <div class="dash-top"></div>
+              <div class="dash-grid"><div></div><div></div><div></div></div>
+              <div class="dash-table"><span></span><span></span><span></span><span></span></div>
+              <h3>Operations dashboard</h3>
+              <p>Open exceptions by site, supplier, PO, owner, and financial impact.</p>
+            </article>
+
+            <article class="wire-card">
+              <div class="supplier-note">
+                <div class="note-line wide"></div>
+                <div class="note-line"></div>
+                <div class="evidence-strip"><span></span><span></span><span></span></div>
+                <div class="note-status">Evidence attached</div>
+              </div>
+              <h3>Jarvis supplier workflow</h3>
+              <p>Exceptions become emails, calls, and reconciliation tasks — with proof.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ ARCHITECTURE ============ -->
+        <section class="view" id="architectureView">
+          <p class="view-lede">A perception-to-action pipeline. The design choice that matters is tying POV perception to Kaya's structured operating context.</p>
+          <div class="arch-flow" id="archFlow">
+            <div class="arch-node"><b>Ray-Ban Meta</b><span>POV · mic · speaker</span></div>
+            <div class="arch-node"><b>Phone Gateway</b><span>DAT · cache · auth</span></div>
+            <div class="arch-node"><b>Edge AI</b><span>OCR · barcode · VLM · ASR</span></div>
+            <div class="arch-node accent"><b>Kaya + ERP</b><span>PO · delivery · WMS</span></div>
+            <div class="arch-node"><b>Actions</b><span>GRN · stock · DPR · alert</span></div>
+          </div>
+
+          <div class="architecture-grid">
+            <section class="panel">
+              <h3>Counts events, not frames</h3>
+              <ol class="plain-list">
+                <li>IMU gate accepts stable head pose.</li>
+                <li>Sampler keeps low-rate scan windows.</li>
+                <li>Cheap detector filters labels & documents.</li>
+                <li>VLM runs only on useful frames; QR batch anchor grounds identity.</li>
+              </ol>
+            </section>
+            <section class="panel">
+              <h3>Human-confirmed actions</h3>
+              <ol class="plain-list">
+                <li>Financial actions require voice confirmation.</li>
+                <li>Low confidence routes to phone review.</li>
+                <li>Evidence is signed into the site ledger.</li>
+                <li>Jarvis acts only after an approved exception.</li>
+              </ol>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
